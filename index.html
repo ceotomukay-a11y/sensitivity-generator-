@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CYBER RIFAT BD - FREE FIRE SENSI GENERATOR</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#030306;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ text-align:center;
+ padding:22px 10px;
+ border-bottom:2px solid #00eaff;
+ box-shadow:0 0 18px #00eaff55;
+}
+header h1{color:#00eaff;margin:0}
+header p{color:#aaa;font-size:12px}
+.container{max-width:700px;margin:auto;padding:15px}
+.box{
+ background:#0b0b12;
+ border:1px solid var(--c);
+ border-radius:13px;
+ padding:16px;
+ margin:18px 0;
+ box-shadow:0 0 13px color-mix(in srgb,var(--c),transparent 55%);
+}
+.red{--c:#ff174f}
+.blue{--c:#00bfff}
+.green{--c:#00ff88}
+.yellow{--c:#ffe600}
+.purple{--c:#bd50ff}
+h2{color:var(--c);font-size:19px}
+input,select{
+ width:100%;padding:12px;margin:7px 0 13px;
+ background:#05050a;color:white;
+ border:1px solid #444;border-radius:7px;
+}
+button{
+ padding:13px;border:0;border-radius:8px;
+ font-weight:bold;cursor:pointer;
+}
+.generate{
+ width:100%;background:#00eaff;color:black;
+}
+.copy{
+ width:100%;background:#00ff88;color:black;
+ margin-top:12px;
+}
+.modes{display:flex;gap:8px;flex-wrap:wrap}
+.modes button{
+ flex:1;background:#171722;color:white;
+ border:1px solid #555;
+}
+.modes button.active{
+ border-color:#ff174f;color:#ff174f;
+ box-shadow:0 0 10px #ff174f77;
+}
+.result{
+ display:flex;justify-content:space-between;
+ padding:12px;margin:7px 0;
+ background:#10101a;border-radius:7px;
+ border:1px solid #234;
+}
+.result strong{color:#00ff88;font-size:20px}
+.hud{
+ padding:12px;margin:12px 0;
+ border:2px solid var(--c);
+ border-radius:12px;
+ box-shadow:0 0 15px var(--c);
+ background:#101018;
+}
+.hud img{
+ width:100%;border-radius:8px;
+ display:block;
+}
+.hud h3{color:var(--c)}
+footer{
+ text-align:center;color:#00eaff;
+ padding:25px;font-size:12px;
+}
+small{color:#aaa}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>CYBER RIFAT BD</h1>
+<p>FREE FIRE SENSITIVITY GENERATOR</p>
+<small>BLACK NEON RGB EDITION</small>
+</header>
+
+<div class="container">
+
+<div class="box blue">
+<h2>01. DEVICE INFORMATION</h2>
+
+<label>Phone Brand</label>
+<input id="brand" placeholder="যেমন Nubia">
+
+<label>Phone Model</label>
+<input id="model" placeholder="যেমন A56">
+
+<label>RAM</label>
+<select id="ram">
+<option value="2">2 GB</option>
+<option value="4" selected>4 GB</option>
+<option value="6">6 GB</option>
+<option value="8">8 GB</option>
+<option value="12">12 GB</option>
+<option value="16">16 GB</option>
+</select>
+
+<label>DPI (Optional)</label>
+<input id="dpi" type="number" placeholder="DPI লিখুন">
+
+<label>FPS</label>
+<select id="fps">
+<option value="30">30 FPS</option>
+<option value="40">40 FPS</option>
+<option value="60" selected>60 FPS</option>
+<option value="90">90 FPS</option>
+<option value="120">120 FPS</option>
+</select>
+</div>
+
+<div class="box red">
+<h2>02. SELECT SENSITIVITY MODE</h2>
+<div class="modes">
+<button class="active" onclick="setMode('headshot',this)">HEADSHOT</button>
+<button onclick="setMode('drag',this)">DRAG</button>
+<button onclick="setMode('balanced',this)">BALANCED</button>
+</div>
+<br>
+<button class="generate" onclick="generate()">GENERATE SENSITIVITY</button>
+</div>
+
+<div class="box green">
+<h2>03. YOUR SENSITIVITY</h2>
+<div id="results">Generate চাপলে সেনসি এখানে দেখাবে।</div>
+<button class="copy" onclick="copySettings()">COPY ALL SETTINGS</button>
+</div>
+
+<div class="box yellow">
+<h2>04. TRAINING FEEDBACK</h2>
+<label>কোন Sensitivity পরিবর্তন করবেন?</label>
+<select id="feedbackField">
+<option>General</option>
+<option>Red Dot</option>
+<option>2X Scope</option>
+<option>4X Scope</option>
+<option>Sniper Scope</option>
+<option>Free Look</option>
+</select>
+
+<label>আপনার সমস্যা কী?</label>
+<select id="feedback">
+<option value="high">সেনসি বেশি</option>
+<option value="low">সেনসি কম</option>
+<option value="ok">ঠিক আছে</option>
+</select>
+
+<button class="generate" onclick="adjust()">ADJUST SENSITIVITY</button>
+</div>
+
+<div class="box purple">
+<h2>05. HUD SETTINGS GALLERY</h2>
+<p>ছবি দেখে নিজের গেমে HUD সাজিয়ে নিন।</p>
+
+<div class="hud" style="--c:#00bfff">
+<h3>2 FINGER HUD</h3>
+<div class="hud-image">2 FINGER REFERENCE</div>
+</div>
+
+<div class="hud" style="--c:#00ff88">
+<h3>3 FINGER HUD</h3>
+<div class="hud-image">3 FINGER REFERENCE</div>
+</div>
+
+<div class="hud" style="--c:#ffe600">
+<h3>4 FINGER HUD</h3>
+<div class="hud-image">4 FINGER REFERENCE</div>
+</div>
+
+<div class="hud" style="--c:#bd50ff">
+<h3>5 FINGER HUD</h3>
+<div class="hud-image">5 FINGER REFERENCE</div>
+</div>
+
+<div class="hud" style="--c:#ff174f">
+<h3>6 FINGER HUD</h3>
+<div class="hud-image">6 FINGER REFERENCE</div>
+</div>
+</div>
+
+</div>
+
+<footer>
+CYBER RIFAT BD<br>
+FREE FIRE SENSITIVITY GENERATOR
+</footer>
+
+<script>
+let mode="headshot";
+let values=[];
+
+const names=[
+"General","Red Dot","2X Scope",
+"4X Scope","Sniper Scope","Free Look"
+];
+
+const presets={
+headshot:[190,185,180,170,100,150],
+drag:[195,190,185,175,105,155],
+balanced:[180,175,170,160,95,145]
+};
+
+function setMode(m,btn){
+ mode=m;
+ document.querySelectorAll(".modes button")
+ .forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");
+}
+
+function generate(){
+ let brand=document.getElementById("brand").value;
+ let model=document.getElementById("model").value;
+
+ if(!brand||!model){
+ alert("Phone Brand এবং Model লিখুন");
+ return;
+ }
+
+ let ram=Number(document.getElementById("ram").value);
+ let fps=Number(document.getElementById("fps").value);
+ let dpi=Number(document.getElementById("dpi").value);
+
+ let adjust=(ram>=8?2:ram<=2?-3:0)
+ +(fps>=90?2:fps<=30?-3:0);
+
+ if(dpi>=200&&dpi<=1000)
+ adjust+=Math.max(-3,Math.min(3,Math.round((dpi-480)/160)));
+
+ values=presets[mode].map(v=>
+ Math.max(0,Math.min(200,v+adjust))
+ );
+
+ showResults();
+}
+
+function showResults(){
+ let html="";
+ names.forEach((name,i)=>{
+ html+=`<div class="result">
+ <span>${name}</span>
+ <strong>${values[i]}</strong>
+ </div>`;
+ });
+ document.getElementById("results").innerHTML=html;
+}
+
+function copySettings(){
+ if(!values.length){
+ alert("আগে Generate করুন");
+ return;
+ }
+
+ let text=names.map((n,i)=>n+": "+values[i]).join("\n");
+
+ navigator.clipboard.writeText(text)
+ .then(()=>alert("Sensitivity Copied!"))
+ .catch(()=>alert(text));
+}
+
+function adjust(){
+ if(!values.length){
+ alert("আগে Generate করুন");
+ return;
+ }
+
+ let field=document.getElementById("feedbackField").value;
+ let feedback=document.getElementById("feedback").value;
+ let index=names.indexOf(field);
+
+ if(feedback==="high") values[index]=Math.max(0,values[index]-3);
+ if(feedback==="low") values[index]=Math.min(200,values[index]+3);
+
+ showResults();
+}
+</script>
+
+</body>
+  </html>
